@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elite Auto Glass | Halifax</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e1218;
+      --muted: #5c6570;
+      --gold: #c4a46a;
+      --gold-deep: #9a7b45;
+      --paper: #f6f4f0;
+      --white: #ffffff;
+      --line: rgba(14, 18, 24, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Outfit", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 6vw;
+      background: rgba(14, 18, 24, 0.45);
+      backdrop-filter: blur(14px);
+      color: #fff;
+    }
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 1.6rem; font-size: 0.92rem; font-weight: 400; }
+    .nav-links a:hover { color: var(--gold); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gold); color: #1a140c;
+      padding: 0.85rem 1.4rem; border-radius: 999px;
+      font-weight: 600; border: none; cursor: pointer;
+      font-family: inherit; font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover { background: #d4b87a; transform: translateY(-1px); }
+    .btn.ghost {
+      background: transparent; color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+    .btn.ghost:hover { background: rgba(255,255,255,0.08); }
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(8,10,14,0.45) 0%, rgba(8,10,14,0.55) 45%, rgba(8,10,14,0.78) 100%),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=80")
+        center / cover no-repeat;
+      color: #fff;
+      display: flex; align-items: flex-end;
+      padding: 8rem 6vw 5rem;
+    }
+    .hero-inner { max-width: 760px; }
+    .eyebrow {
+      letter-spacing: 0.28em; text-transform: uppercase;
+      font-size: 0.75rem; color: var(--gold); margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500; font-size: clamp(3rem, 7vw, 5.4rem);
+      line-height: 0.95; margin-bottom: 1.2rem;
+    }
+    .hero p { font-weight: 300; font-size: 1.15rem; max-width: 34rem; color: rgba(255,255,255,0.88); }
+    .hero-actions { display: flex; gap: 0.8rem; margin-top: 2rem; flex-wrap: wrap; }
+    section { padding: 5.5rem 6vw; }
+    .section-head { max-width: 640px; margin-bottom: 2.5rem; }
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 500; line-height: 1.05;
+    }
+    .lead { color: var(--muted); margin-top: 0.7rem; font-weight: 300; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.5rem 1.4rem 1.6rem;
+      min-height: 180px;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 600; margin: 0.6rem 0 0.4rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; font-weight: 300; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid; place-items: center;
+      color: var(--gold-deep); font-size: 0.85rem;
+    }
+    .split {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center;
+    }
+    .stats { display: flex; gap: 2rem; margin-top: 1.8rem; }
+    .stats strong {
+      display: block; font-family: "Cormorant Garamond", serif;
+      font-size: 2rem; font-weight: 500;
+    }
+    .stats span { color: var(--muted); font-size: 0.85rem; }
+    .panel {
+      background: var(--ink); color: #fff; border-radius: 22px; padding: 2rem;
+    }
+    .panel li { list-style: none; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 300; }
+    .panel li:last-child { border: none; }
+    .book { background: #fff; }
+    form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      background: var(--paper); border-radius: 22px; padding: 1.6rem;
+      border: 1px solid var(--line);
+    }
+    label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    label.full { grid-column: 1 / -1; }
+    input, select, textarea {
+      border: 1px solid var(--line); background: #fff; border-radius: 12px;
+      padding: 0.85rem 0.9rem; font: inherit; color: var(--ink); text-transform: none; letter-spacing: 0;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(196,164,106,0.55); border-color: transparent; }
+    .success {
+      display: none; margin-top: 1rem; padding: 1rem 1.1rem;
+      background: #eef6ef; border-radius: 12px; color: #1d4a2a;
+    }
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.82);
+      padding: 3rem 6vw 2rem;
+    }
+    .foot {
+      display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.6rem;
+    }
+    footer h3 { color: #fff; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 500; }
+    .fine { margin-top: 1.2rem; font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .split, form { grid-template-columns: 1fr; }
+      .hero { align-items: center; padding-top: 7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">Elite <span>Auto Glass</span></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why us</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a class="btn" href="#book">Book appointment</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Halifax · Mobile &amp; in-shop</p>
+        <h1>Glass, restored with quiet precision.</h1>
+        <p>Windshields, side glass, mirrors, and light auto repair — finished clean, sealed properly, and treated with complimentary rain repellent.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#book">Request a time</a>
+          <a class="btn ghost" href="tel:+19025550190">Call 902-555-0190</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <p class="eyebrow" style="color:var(--gold-deep)">What we do</p>
+        <h2>Care that matches the car.</h2>
+        <p class="lead">Clear options, honest timing, and work you can see through — literally.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="mark">01</div>
+          <h3>Auto glass replacement</h3>
+          <p>Windshields and side or rear glass fitted to OEM fit and finish, with proper adhesives and cure times.</p>
+        </article>
+        <article class="card">
+          <div class="mark">02</div>
+          <h3>Mobile service</h3>
+          <p>We come to your home, office, or job site across Halifax when the weather and glass allow a safe install.</p>
+        </article>
+        <article class="card">
+          <div class="mark">03</div>
+          <h3>Auto repair</h3>
+          <p>Light repair alongside glass work — chips, seals, and related trim so the job is complete, not half-done.</p>
+        </article>
+        <article class="card">
+          <div class="mark">04</div>
+          <h3>Mirror repair</h3>
+          <p>Side-mirror glass and housing repairs so visibility and the line of the car are both put back.</p>
+        </article>
+        <article class="card">
+          <div class="mark">05</div>
+          <h3>Free rain repellent</h3>
+          <p>Every replacement includes a rain-repellent treatment so water sheets off instead of blurring the view.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="split">
+        <div>
+          <p class="eyebrow" style="color:var(--gold-deep)">The standard</p>
+          <h2>Premium means fewer surprises.</h2>
+          <p class="lead">We quote before we cut, explain cure time before you drive, and leave the cabin as clean as we found it. Halifax roads are hard on glass — the install should not be.</p>
+          <div class="stats">
+            <div><strong>Same-week</strong><span>Most bookings</span></div>
+            <div><strong>Mobile</strong><span>Across Halifax</span></div>
+            <div><strong>Included</strong><span>Rain repellent</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">How a visit works</p>
+          <ul>
+            <li>Tell us the vehicle, glass, and whether you want mobile or shop.</li>
+            <li>We confirm parts, price, and a time that fits your day.</li>
+            <li>Install, inspect, and apply free rain repellent.</li>
+            <li>You leave with clear sightlines and simple aftercare.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" id="book">
+      <div class="section-head">
+        <p class="eyebrow" style="color:var(--gold-deep)">Appointments</p>
+        <h2>Book a time.</h2>
+        <p class="lead">Share a few details. We will confirm by phone or email — this form does not charge a card.</p>
+      </div>
+      <form id="booking">
+        <label>Name
+          <input name="name" required autocomplete="name" placeholder="Your name" />
+        </label>
+        <label>Phone
+          <input name="phone" required type="tel" autocomplete="tel" placeholder="902-000-0000" />
+        </label>
+        <label>Email
+          <input name="email" required type="email" autocomplete="email" placeholder="you@email.com" />
+        </label>
+        <label>Preferred date
+          <input name="date" required type="date" />
+        </label>
+        <label>Service
+          <select name="service" required>
+            <option value="">Select</option>
+            <option>Auto glass replacement</option>
+            <option>Mobile service</option>
+            <option>Auto repair</option>
+            <option>Mirror repair</option>
+            <option>Rain repellent only</option>
+          </select>
+        </label>
+        <label>Where
+          <select name="where" required>
+            <option value="">Select</option>
+            <option>Mobile — come to me</option>
+            <option>At the shop in Halifax</option>
+          </select>
+        </label>
+        <label class="full">Vehicle &amp; notes
+          <textarea name="notes" placeholder="Year, make, model, and which glass or mirror."></textarea>
+        </label>
+        <div class="full">
+          <button class="btn" type="submit">Request appointment</button>
+        </div>
+      </form>
+      <p class="success" id="thanks">Request received. We will confirm your Halifax appointment shortly. For anything urgent, call 902-555-0190.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <h3>Elite Auto Glass</h3>
+        <p>Halifax, Nova Scotia</p>
+      </div>
+      <div>
+        <p>902-555-0190</p>
+        <p>hello@eliteautoglass.example</p>
+        <p>Mon–Sat, 8:00–5:30</p>
+      </div>
+    </div>
+    <p class="fine">© Elite Auto Glass · Halifax. Phone and email are placeholders — replace with your real contact details.</p>
+  </footer>
+
+  <script>
+    document.getElementById("booking").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("thanks").style.display = "block";
+      this.reset();
+      document.getElementById("thanks").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  </script>
+</body>
+</html>

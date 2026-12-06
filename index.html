@@ -235,3 +235,120 @@
       </div>
     </section>
 
+
+        <section id="book" class="book">
+      <div class="section-head">
+        <p class="eyebrow" style="color:var(--gold-deep)">Instant quote &amp; booking</p>
+        <h2>Request your appointment.</h2>
+        <p class="lead">Tell us about your vehicle and glass — we will confirm availability and pricing shortly.</p>
+      </div>
+      <form id="quoteForm">
+        <label>
+          Full Name
+          <input type="text" id="customer_name" required placeholder="John Smith" />
+        </label>
+        <label>
+          Phone Number
+          <input type="tel" id="customer_phone" required placeholder="902-555-0199" />
+        </label>
+        <label>
+          Vehicle Year
+          <input type="text" id="vehicle_year" required placeholder="2023" />
+        </label>
+        <label>
+          Make &amp; Model
+          <input type="text" id="vehicle_make_model" required placeholder="Toyota RAV4" />
+        </label>
+        <label>
+          Glass Needed
+          <select id="glass_type" required>
+            <option value="Windshield Replacement">Windshield Replacement</option>
+            <option value="Rock Chip Repair">Rock Chip Repair</option>
+            <option value="Driver / Passenger Front Glass">Driver / Passenger Front Glass</option>
+            <option value="Rear Windshield / Back Glass">Rear Windshield / Back Glass</option>
+            <option value="Quarter / Vent Glass">Quarter / Vent Glass</option>
+          </select>
+        </label>
+        <label>
+          Service Preference
+          <select id="service_location" required>
+            <option value="Mobile Service (Halifax / HRM)">Mobile Service (Halifax / HRM)</option>
+            <option value="In-Shop Appointment">In-Shop Appointment</option>
+          </select>
+        </label>
+        <label>
+          Preferred Date (Optional)
+          <input type="date" id="preferred_date" />
+        </label>
+        <label class="full">
+          Additional Details (Rain sensor, heated wipers, HUD, etc.)
+          <textarea id="notes" placeholder="Any sensors, cameras, or damage details..."></textarea>
+        </label>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn" id="submitBtn" style="width:100%;">Submit Quote Request</button>
+        </div>
+        <div id="statusBox" class="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <h3>Elite <span style="color:var(--gold)">Auto Glass</span></h3>
+        <p style="font-size:0.9rem; margin-top:0.3rem;">Halifax Regional Municipality · Mobile &amp; In-Shop Service</p>
+      </div>
+      <div>
+        <a class="btn ghost" href="tel:+19025550190">Call 902-555-0190</a>
+      </div>
+    </div>
+    <p class="fine">© 2026 Elite Auto Glass Halifax. All rights reserved.</p>
+  </footer>
+
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    const SUPABASE_URL = "https://supabase.co";
+    const SUPABASE_KEY = "sb_publishable_azr3y-zUYOzuIE4btu_mDg_qWbhaPyZ";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const form = document.getElementById("quoteForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending Request...";
+      statusBox.style.display = "none";
+
+      const payload = {
+        customer_name: document.getElementById("customer_name").value.trim(),
+        customer_phone: document.getElementById("customer_phone").value.trim(),
+        vehicle_year: document.getElementById("vehicle_year").value.trim(),
+        vehicle_make_model: document.getElementById("vehicle_make_model").value.trim(),
+        glass_type: document.getElementById("glass_type").value,
+        service_location: document.getElementById("service_location").value,
+        preferred_date: document.getElementById("preferred_date").value || null,
+        notes: document.getElementById("notes").value.trim() || null
+      };
+
+      const { error } = await db.from("quote_requests").insert([payload]);
+
+      if (error) {
+        statusBox.className = "status-msg error";
+        statusBox.textContent = "Error saving request: " + error.message;
+        statusBox.style.display = "block";
+      } else {
+        statusBox.className = "status-msg success";
+        statusBox.textContent = "Thank you, " + payload.customer_name + "! Your quote request has been received. We will text or call you shortly.";
+        statusBox.style.display = "block";
+        form.reset();
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Quote Request";
+    });
+  </script>
+</body>
+</html>
+

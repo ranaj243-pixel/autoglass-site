@@ -52,6 +52,7 @@
       transition: background 0.2s, transform 0.15s;
     }
     .btn:hover { background: #d4b87a; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.ghost {
       background: transparent; color: #fff;
       border: 1px solid rgba(255,255,255,0.45);
@@ -134,10 +135,12 @@
     }
     textarea { min-height: 110px; resize: vertical; }
     input:focus, select:focus, textarea:focus { outline: 2px solid rgba(196,164,106,0.55); border-color: transparent; }
-    .success {
-      display: none; margin-top: 1rem; padding: 1rem 1.1rem;
-      background: #eef6ef; border-radius: 12px; color: #1d4a2a;
+    .status-msg {
+      display: none; grid-column: 1 / -1; margin-top: 0.5rem; padding: 1rem 1.1rem;
+      border-radius: 12px; font-size: 0.95rem;
     }
+    .status-msg.success { background: #eef6ef; color: #1d4a2a; border: 1px solid #c3e0c7; }
+    .status-msg.error { background: #fdf0ef; color: #7a1c1c; border: 1px solid #f2c4c4; }
     footer {
       background: var(--ink); color: rgba(255,255,255,0.82);
       padding: 3rem 6vw 2rem;
@@ -198,18 +201,13 @@
         </article>
         <article class="card">
           <div class="mark">03</div>
-          <h3>Auto repair</h3>
-          <p>Light repair alongside glass work — chips, seals, and related trim so the job is complete, not half-done.</p>
+          <h3>Chip &amp; crack repair</h3>
+          <p>Precision resin injection to stop stone chips from spreading — often completed in under 30 minutes.</p>
         </article>
         <article class="card">
           <div class="mark">04</div>
-          <h3>Mirror repair</h3>
-          <p>Side-mirror glass and housing repairs so visibility and the line of the car are both put back.</p>
-        </article>
-        <article class="card">
-          <div class="mark">05</div>
-          <h3>Free rain repellent</h3>
-          <p>Every replacement includes a rain-repellent treatment so water sheets off instead of blurring the view.</p>
+          <h3>Mirrors &amp; trim care</h3>
+          <p>Side mirror glass replacement, weather-strip sealing, and complimentary hydrophobic rain repellent.</p>
         </article>
       </div>
     </section>
@@ -217,96 +215,23 @@
     <section id="why">
       <div class="split">
         <div>
-          <p class="eyebrow" style="color:var(--gold-deep)">The standard</p>
-          <h2>Premium means fewer surprises.</h2>
-          <p class="lead">We quote before we cut, explain cure time before you drive, and leave the cabin as clean as we found it. Halifax roads are hard on glass — the install should not be.</p>
+          <p class="eyebrow" style="color:var(--gold-deep)">Why Halifax drivers choose us</p>
+          <h2>No shortcuts on safety or finish.</h2>
+          <p class="lead">Your windshield is a structural component of your vehicle. We treat every installation with factory-grade prep and zero rush.</p>
           <div class="stats">
-            <div><strong>Same-week</strong><span>Most bookings</span></div>
-            <div><strong>Mobile</strong><span>Across Halifax</span></div>
-            <div><strong>Included</strong><span>Rain repellent</span></div>
+            <div><strong>OEM</strong><span>Grade Glass &amp; Urethane</span></div>
+            <div><strong>HRM</strong><span>Mobile &amp; In-Shop</span></div>
+            <div><strong>Free</strong><span>Rain Repellent Coat</span></div>
           </div>
         </div>
         <div class="panel">
-          <p class="eyebrow">How a visit works</p>
           <ul>
-            <li>Tell us the vehicle, glass, and whether you want mobile or shop.</li>
-            <li>We confirm parts, price, and a time that fits your day.</li>
-            <li>Install, inspect, and apply free rain repellent.</li>
-            <li>You leave with clear sightlines and simple aftercare.</li>
+            <li><strong>Clean pinch-weld prep</strong> — Rust-checked and primed before bonding.</li>
+            <li><strong>Safe drive-away times</strong> — High-modulus urethane cured to spec.</li>
+            <li><strong>Direct insurance &amp; cash quotes</strong> — Transparent pricing upfront.</li>
+            <li><strong>Halifax &amp; Dartmouth coverage</strong> — We work around your schedule.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="book" id="book">
-      <div class="section-head">
-        <p class="eyebrow" style="color:var(--gold-deep)">Appointments</p>
-        <h2>Book a time.</h2>
-        <p class="lead">Share a few details. We will confirm by phone or email — this form does not charge a card.</p>
-      </div>
-      <form id="booking">
-        <label>Name
-          <input name="name" required autocomplete="name" placeholder="Your name" />
-        </label>
-        <label>Phone
-          <input name="phone" required type="tel" autocomplete="tel" placeholder="902-000-0000" />
-        </label>
-        <label>Email
-          <input name="email" required type="email" autocomplete="email" placeholder="you@email.com" />
-        </label>
-        <label>Preferred date
-          <input name="date" required type="date" />
-        </label>
-        <label>Service
-          <select name="service" required>
-            <option value="">Select</option>
-            <option>Auto glass replacement</option>
-            <option>Mobile service</option>
-            <option>Auto repair</option>
-            <option>Mirror repair</option>
-            <option>Rain repellent only</option>
-          </select>
-        </label>
-        <label>Where
-          <select name="where" required>
-            <option value="">Select</option>
-            <option>Mobile — come to me</option>
-            <option>At the shop in Halifax</option>
-          </select>
-        </label>
-        <label class="full">Vehicle &amp; notes
-          <textarea name="notes" placeholder="Year, make, model, and which glass or mirror."></textarea>
-        </label>
-        <div class="full">
-          <button class="btn" type="submit">Request appointment</button>
-        </div>
-      </form>
-      <p class="success" id="thanks">Request received. We will confirm your Halifax appointment shortly. For anything urgent, call 902-555-0190.</p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="foot">
-      <div>
-        <h3>Elite Auto Glass</h3>
-        <p>Halifax, Nova Scotia</p>
-      </div>
-      <div>
-        <p>902-555-0190</p>
-        <p>hello@eliteautoglass.example</p>
-        <p>Mon–Sat, 8:00–5:30</p>
-      </div>
-    </div>
-    <p class="fine">© Elite Auto Glass · Halifax. Phone and email are placeholders — replace with your real contact details.</p>
-  </footer>
-
-  <script>
-    document.getElementById("booking").addEventListener("submit", function (e) {
-      e.preventDefault();
-      document.getElementById("thanks").style.display = "block";
-      this.reset();
-      document.getElementById("thanks").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-  </script>
-</body>
-</html>

@@ -306,10 +306,11 @@
   </footer>
 
   <script src="https://jsdelivr.net"></script>
-  <script>
-    const SUPABASE_URL = "https://satlzdzqjlqrrozydykc.supabase.co/rest/v1/";
+
+    <script>
+    const PROJECT_REF = "satlzdzqjlqrrozydykc";
     const SUPABASE_KEY = "sb_publishable_azr3y-zUYOzuIE4btu_mDg_qWbhaPyZ";
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const API_ENDPOINT = "https://" + PROJECT_REF + ".supabase.co/rest/v1/quote_requests";
 
     const form = document.getElementById("quoteForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -332,17 +333,31 @@
         notes: document.getElementById("notes").value.trim() || null
       };
 
-      const { error } = await db.from("quote_requests").insert([payload]);
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(payload)
+        });
 
-      if (error) {
-        statusBox.className = "status-msg error";
-        statusBox.textContent = "Error saving request: " + error.message;
-        statusBox.style.display = "block";
-      } else {
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || "Request failed (" + res.status + ")");
+        }
+
         statusBox.className = "status-msg success";
-        statusBox.textContent = "Thank you, " + payload.customer_name + "! Your quote request has been received. We will text or call you shortly.";
+        statusBox.textContent = "Thank you, " + payload.customer_name + "! Your quote request has been saved. We will text or call you shortly.";
         statusBox.style.display = "block";
         form.reset();
+      } catch (err) {
+        statusBox.className = "status-msg error";
+        statusBox.textContent = "Database error: " + err.message;
+        statusBox.style.display = "block";
       }
 
       submitBtn.disabled = false;
@@ -351,4 +366,3 @@
   </script>
 </body>
 </html>
-

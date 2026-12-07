@@ -236,13 +236,13 @@
     </section>
 
 
-        <section id="book" class="book">
+          <section id="book" class="book">
       <div class="section-head">
         <p class="eyebrow" style="color:var(--gold-deep)">Instant quote &amp; booking</p>
         <h2>Request your appointment.</h2>
         <p class="lead">Tell us about your vehicle and glass — we will confirm availability and pricing shortly.</p>
       </div>
-      <form id="quoteForm">
+      <form id="quoteForm" onsubmit="submitLead(event); return false;">
         <label>
           Full Name
           <input type="text" id="customer_name" required placeholder="John Smith" />
@@ -305,24 +305,22 @@
     <p class="fine">© 2026 Elite Auto Glass Halifax. All rights reserved.</p>
   </footer>
 
-  <script src="https://jsdelivr.net"></script>
+  <script>
+    async function submitLead(e) {
+      if (e) e.preventDefault();
+      var PROJECT_REF = "satlzdzqjlqrrozydykc";
+      var SUPABASE_KEY = "sb_publishable_azr3y-zUYOzuIE4btu_mDg_qWbhaPyZ";
+      var API_ENDPOINT = "https://" + PROJECT_REF + ".supabase.co/rest/v1/quote_requests";
 
-    <script>
-    const PROJECT_REF = "satlzdzqjlqrrozydykc";
-    const SUPABASE_KEY = "sb_publishable_azr3y-zUYOzuIE4btu_mDg_qWbhaPyZ";
-    const API_ENDPOINT = "https://" + PROJECT_REF + ".supabase.co/rest/v1/quote_requests";
+      var form = document.getElementById("quoteForm");
+      var submitBtn = document.getElementById("submitBtn");
+      var statusBox = document.getElementById("statusBox");
 
-    const form = document.getElementById("quoteForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusBox = document.getElementById("statusBox");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending Request...";
       statusBox.style.display = "none";
 
-      const payload = {
+      var payload = {
         customer_name: document.getElementById("customer_name").value.trim(),
         customer_phone: document.getElementById("customer_phone").value.trim(),
         vehicle_year: document.getElementById("vehicle_year").value.trim(),
@@ -334,7 +332,7 @@
       };
 
       try {
-        const res = await fetch(API_ENDPOINT, {
+        var res = await fetch(API_ENDPOINT, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -346,7 +344,7 @@
         });
 
         if (!res.ok) {
-          const errText = await res.text();
+          var errText = await res.text();
           throw new Error(errText || "Request failed (" + res.status + ")");
         }
 
@@ -362,7 +360,7 @@
 
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit Quote Request";
-    });
+    }
   </script>
 </body>
 </html>
